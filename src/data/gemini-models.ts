@@ -2,7 +2,6 @@ import { ELEMENTS, DEFAULT_SELECTED_ATOMIC_NUMBER, type ChemicalElement } from '
 
 type GeminiElementModel = {
   readonly atomicNumber: number;
-  readonly shortLabel: string;
   readonly modelName: string;
   readonly modelId: string;
   readonly releaseDate: string;
@@ -14,7 +13,6 @@ type GeminiElementModel = {
 const RELEASED_GEMINI_MODELS: readonly GeminiElementModel[] = [
   {
     atomicNumber: 1,
-    shortLabel: 'Hydrogen',
     modelName: 'Gemini Hydrogen',
     modelId: 'gemini-4-hydrogen',
     releaseDate: '2026-11-12',
@@ -24,7 +22,6 @@ const RELEASED_GEMINI_MODELS: readonly GeminiElementModel[] = [
   },
   {
     atomicNumber: 2,
-    shortLabel: 'Helium',
     modelName: 'Gemini Helium',
     modelId: 'gemini-helium',
     releaseDate: '2026-12-18',
@@ -34,7 +31,6 @@ const RELEASED_GEMINI_MODELS: readonly GeminiElementModel[] = [
   },
   {
     atomicNumber: 6,
-    shortLabel: 'Carbon',
     modelName: 'Gemini Carbon',
     modelId: 'gemini-4-carbon',
     releaseDate: '2026-11-10',
@@ -44,7 +40,6 @@ const RELEASED_GEMINI_MODELS: readonly GeminiElementModel[] = [
   },
   {
     atomicNumber: 10,
-    shortLabel: 'Neon',
     modelName: 'Gemini Neon',
     modelId: 'gemini-4-neon',
     releaseDate: '2026-11-18',
@@ -54,7 +49,6 @@ const RELEASED_GEMINI_MODELS: readonly GeminiElementModel[] = [
   },
   {
     atomicNumber: 18,
-    shortLabel: 'Argon',
     modelName: 'Gemini Argon',
     modelId: 'gemini-4-argon',
     releaseDate: '2026-10-13',
@@ -64,7 +58,6 @@ const RELEASED_GEMINI_MODELS: readonly GeminiElementModel[] = [
   },
   {
     atomicNumber: 22,
-    shortLabel: 'Titanium',
     modelName: 'Gemini Titanium',
     modelId: 'Fairwind Beacon',
     releaseDate: '2026-12-16',
