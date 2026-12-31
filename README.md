@@ -1,4 +1,4 @@
-# Waku starter
+# Gemini Models 元素周期表
 
 This project was created with [`create-waku`](https://www.npmjs.com/package/create-waku).
 
@@ -9,6 +9,10 @@ This project was created with [`create-waku`](https://www.npmjs.com/package/crea
 - `npm run start` serves the production build at [http://localhost:8080](http://localhost:8080)
 - `npm run lint` checks the code with Oxlint
 - `npm run format` formats the files with Oxfmt
+
+## GitHub Pages
+
+Pushes to `main` build the static site with Waku and deploy `dist/public` to GitHub Pages through GitHub Actions. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**. The custom domain is stored in `public/CNAME` and included in the published artifact.
 
 ## Project structure
 
