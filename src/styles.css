@@ -1,2 +1,2 @@
 @import 'tailwindcss';
-@source not '../private';
+@custom-variant dark (&:where(.dark, .dark *));
