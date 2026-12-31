@@ -1,4 +1,4 @@
-export type ElementCategory =
+type ElementCategory =
   | 'nonmetal'
   | 'noble-gas'
   | 'alkali-metal'
@@ -9,71 +9,17 @@ export type ElementCategory =
   | 'lanthanide'
   | 'actinide';
 
-type CategoryMeta = {
-  readonly labelZh: string;
-  readonly dotClass: string;
-  readonly subtleTextClass: string;
+export const CATEGORY_LABEL_ZH: Record<ElementCategory, string> = {
+  nonmetal: '非金属',
+  'noble-gas': '稀有气体',
+  'alkali-metal': '碱金属',
+  'alkaline-earth': '碱土金属',
+  metalloid: '类金属',
+  'post-transition-metal': '后过渡金属',
+  'transition-metal': '过渡金属',
+  lanthanide: '镧系元素',
+  actinide: '锕系元素',
 };
-
-export const CATEGORY_META: Record<ElementCategory, CategoryMeta> = {
-  nonmetal: {
-    labelZh: '非金属',
-    dotClass: 'bg-emerald-400',
-    subtleTextClass: 'text-emerald-300',
-  },
-  'noble-gas': {
-    labelZh: '稀有气体',
-    dotClass: 'bg-sky-400',
-    subtleTextClass: 'text-sky-300',
-  },
-  'alkali-metal': {
-    labelZh: '碱金属',
-    dotClass: 'bg-rose-400',
-    subtleTextClass: 'text-rose-300',
-  },
-  'alkaline-earth': {
-    labelZh: '碱土金属',
-    dotClass: 'bg-orange-400',
-    subtleTextClass: 'text-orange-300',
-  },
-  metalloid: {
-    labelZh: '类金属',
-    dotClass: 'bg-teal-400',
-    subtleTextClass: 'text-teal-300',
-  },
-  'post-transition-metal': {
-    labelZh: '后过渡金属',
-    dotClass: 'bg-lime-400',
-    subtleTextClass: 'text-lime-300',
-  },
-  'transition-metal': {
-    labelZh: '过渡金属',
-    dotClass: 'bg-slate-400',
-    subtleTextClass: 'text-slate-300',
-  },
-  lanthanide: {
-    labelZh: '镧系元素',
-    dotClass: 'bg-fuchsia-400',
-    subtleTextClass: 'text-fuchsia-300',
-  },
-  actinide: {
-    labelZh: '锕系元素',
-    dotClass: 'bg-pink-400',
-    subtleTextClass: 'text-pink-300',
-  },
-};
-
-export const CATEGORY_ORDER: readonly ElementCategory[] = [
-  'nonmetal',
-  'noble-gas',
-  'alkali-metal',
-  'alkaline-earth',
-  'metalloid',
-  'post-transition-metal',
-  'transition-metal',
-  'lanthanide',
-  'actinide',
-];
 
 export type ChemicalElement = {
   readonly number: number;
