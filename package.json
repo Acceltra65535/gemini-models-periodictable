@@ -1,11 +1,11 @@
 {
   "name": "gemini-models-periodictable",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "waku dev",
-    "build": "waku build",
+    "dev": "node scripts/build-with-info.mjs --prepare-only && waku dev",
+    "build": "node scripts/build-with-info.mjs",
     "start": "waku start",
     "typegen": "waku router typegen",
     "lint": "oxlint",
@@ -26,6 +26,7 @@
     "babel-plugin-react-compiler": "^1.0.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2"
   }

@@ -8,3 +8,6 @@ netlify-functions
 .cache
 .DS_Store
 *.pem
+
+generated-fonts
+src/generated

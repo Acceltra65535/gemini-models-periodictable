@@ -1,2 +1,66 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: 'PeriodicLatin';
+  src: url('../generated-fonts/IoskeleyMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2013-2014;
+}
+
+@font-face {
+  font-family: 'PeriodicLatin';
+  src: url('../generated-fonts/IoskeleyMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2013-2014;
+}
+
+@font-face {
+  font-family: 'PeriodicLatin';
+  src: url('../generated-fonts/IoskeleyMono-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2013-2014;
+}
+
+@font-face {
+  font-family: 'PeriodicLatin';
+  src: url('../generated-fonts/IoskeleyMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2013-2014;
+}
+
+@font-face {
+  font-family: 'PeriodicLatinCondensed';
+  src: url('../generated-fonts/IoskeleyMono-Condensed.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF;
+}
+
+@font-face {
+  font-family: 'PeriodicCJK';
+  src: url('../generated-fonts/NotoSansSC.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 94%;
+}
+
+@theme {
+  --font-sans: 'PeriodicLatin', 'PeriodicCJK', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'PeriodicLatin', 'PeriodicCJK', ui-monospace, monospace;
+  --font-condensed: 'PeriodicLatinCondensed', 'PeriodicLatin', ui-sans-serif, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+}
