@@ -28,22 +28,22 @@ function renderReadoutDetail(cell: PeriodicCell) {
       return (
         <>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+            <span className="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
               {model.modelName}
             </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
+            <span className="text-sm text-slate-500 dark:text-slate-400">
               {element.nameZh} · {element.nameEn}
             </span>
             <span
-              className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${style.tileBgClass} ${style.inkClass}`}
+              className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${style.tileBgClass} ${style.inkClass}`}
             >
               已发布模型
             </span>
           </div>
-          <p className="line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="line-clamp-2 text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300">
             {model.summaryZh}
           </p>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500 tabular-nums dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 tabular-nums dark:text-slate-400">
             <span className="font-mono font-medium text-slate-700 dark:text-slate-200">
               {model.modelId}
             </span>
@@ -63,22 +63,22 @@ function renderReadoutDetail(cell: PeriodicCell) {
       return (
         <>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+            <span className="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
               {element.nameZh} · {element.nameEn}
             </span>
             <span
-              className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${style.tileBgClass} ${style.inkClass}`}
+              className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${style.tileBgClass} ${style.inkClass}`}
             >
               {style.labelZh}
             </span>
-            <span className="rounded-full bg-slate-200/70 px-2 py-0.5 text-[11px] text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+            <span className="rounded-full bg-slate-200/70 px-2.5 py-0.5 text-xs text-slate-500 dark:bg-slate-800 dark:text-slate-400">
               未发布模型
             </span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-[13.5px] text-slate-500 dark:text-slate-400">
             尚未发布对应的 Gemini 元素命名模型。
           </p>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500 tabular-nums dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 tabular-nums dark:text-slate-400">
             <span>第 {element.period} 周期</span>
             <span aria-hidden="true">·</span>
             <span>{formatGroupLabel(element)}</span>
@@ -108,10 +108,10 @@ export function PeriodicTable() {
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900 sm:text-[22px] dark:text-slate-100">
             Gemini Models 元素周期表
           </h1>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#e4edfe] px-2.5 py-0.5 text-xs font-medium text-[#3252ea] tabular-nums dark:bg-[#18233d] dark:text-[#93b4ff]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#e4edfe] px-3 py-0.5 text-[13px] font-medium text-[#3252ea] tabular-nums dark:bg-[#18233d] dark:text-[#93b4ff]">
             已发布 {RELEASED_COUNT} / {PERIODIC_CELLS.length}
           </span>
         </div>
@@ -120,13 +120,13 @@ export function PeriodicTable() {
           <div
             role="group"
             aria-label="元素筛选"
-            className="inline-flex rounded-lg bg-[#f1f3f5] p-0.5 text-xs dark:bg-[#1a1e29]"
+            className="inline-flex rounded-lg bg-[#f1f3f5] p-0.5 text-[13px] dark:bg-[#1a1e29]"
           >
             <button
               type="button"
               aria-pressed={filterMode === 'all'}
               onClick={() => setFilterMode('all')}
-              className={`cursor-pointer rounded-md px-2.5 py-1 transition-all ${
+              className={`cursor-pointer rounded-md px-3 py-1 transition-all ${
                 filterMode === 'all'
                   ? 'bg-white font-medium text-slate-900 shadow-2xs dark:bg-[#282e3e] dark:text-white'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
@@ -138,7 +138,7 @@ export function PeriodicTable() {
               type="button"
               aria-pressed={filterMode === 'released'}
               onClick={() => setFilterMode('released')}
-              className={`cursor-pointer rounded-md px-2.5 py-1 transition-all ${
+              className={`cursor-pointer rounded-md px-3 py-1 transition-all ${
                 filterMode === 'released'
                   ? 'bg-white font-medium text-[#3252ea] shadow-2xs dark:bg-[#282e3e] dark:text-[#93b4ff]'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
@@ -151,13 +151,13 @@ export function PeriodicTable() {
           <div
             role="group"
             aria-label="主题切换"
-            className="inline-flex rounded-lg bg-[#f1f3f5] p-0.5 text-xs dark:bg-[#1a1e29]"
+            className="inline-flex rounded-lg bg-[#f1f3f5] p-0.5 text-[13px] dark:bg-[#1a1e29]"
           >
             <button
               type="button"
               aria-pressed={theme === 'light'}
               onClick={() => applyTheme('light')}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 transition-all ${
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-3 py-1 transition-all ${
                 theme === 'light'
                   ? 'bg-white font-medium text-slate-900 shadow-2xs dark:bg-[#282e3e] dark:text-white'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
@@ -189,7 +189,7 @@ export function PeriodicTable() {
               type="button"
               aria-pressed={theme === 'dark'}
               onClick={() => applyTheme('dark')}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 transition-all ${
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-3 py-1 transition-all ${
                 theme === 'dark'
                   ? 'bg-white font-medium text-slate-900 shadow-2xs dark:bg-[#282e3e] dark:text-white'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
@@ -214,31 +214,31 @@ export function PeriodicTable() {
       </div>
 
       <div className="overflow-x-auto px-1 py-1 -mx-1">
-        <div className="min-w-[980px]">
+        <div className="min-w-[1040px]">
           <div className="grid grid-cols-[repeat(18,minmax(0,1fr))] gap-[3px]">
             <section
               aria-live="polite"
               style={{ gridRow: '1 / span 3', gridColumn: '3 / span 10' }}
-              className="flex h-full items-center gap-4 overflow-hidden rounded-xl bg-[#f7f8f9] px-5 py-3 dark:bg-[#181b24]"
+              className="flex h-full items-center gap-5 overflow-hidden rounded-xl bg-[#f7f8f9] px-6 py-4 dark:bg-[#181b24]"
             >
               <div
-                className={`flex h-16 w-16 shrink-0 flex-col justify-between rounded-lg p-2 ${selectedStyle.tileBgClass} ${selectedStyle.inkClass} ${
+                className={`flex h-24 w-24 shrink-0 flex-col justify-between rounded-xl p-2.5 ${selectedStyle.tileBgClass} ${selectedStyle.inkClass} ${
                   selectedCell.kind === 'released'
                     ? `border-2 ${selectedStyle.borderClass}`
                     : ''
                 }`}
               >
-                <span className="text-[10px] font-semibold leading-none tabular-nums">
+                <span className="text-xs font-semibold leading-none tabular-nums">
                   {selectedElement.number}
                 </span>
-                <span className="text-center text-xl font-semibold leading-none">
+                <span className="text-center text-[30px] font-semibold leading-none tracking-tight">
                   {selectedElement.symbol}
                 </span>
-                <span className="text-center text-[10px] font-medium leading-none">
+                <span className="text-center text-[13px] font-medium leading-none">
                   {selectedElement.nameZh}
                 </span>
               </div>
-              <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
+              <div className="flex min-w-0 flex-1 flex-col justify-center gap-2">
                 {renderReadoutDetail(selectedCell)}
               </div>
             </section>
@@ -262,10 +262,10 @@ export function PeriodicTable() {
                     aria-label={`${element.number} ${element.symbol} ${element.nameZh} ${cell.model.modelName}`}
                     onClick={() => setSelectedCell(cell)}
                     style={{ gridRow: element.gridRow, gridColumn: element.gridCol }}
-                    className={`relative flex h-[62px] min-w-0 cursor-pointer flex-col justify-between rounded-[7px] border-2 p-1.5 transition-all hover:brightness-97 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1 focus-visible:ring-offset-white dark:hover:brightness-115 dark:focus-visible:ring-white dark:focus-visible:ring-offset-[#0f1117] ${style.tileBgClass} ${style.inkClass} ${style.borderClass} ${selectedRingClass}`}
+                    className={`relative flex h-[66px] min-w-0 cursor-pointer flex-col justify-between rounded-[7px] border-2 px-0.5 py-1.5 transition-all hover:brightness-97 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1 focus-visible:ring-offset-white dark:hover:brightness-115 dark:focus-visible:ring-white dark:focus-visible:ring-offset-[#0f1117] ${style.tileBgClass} ${style.inkClass} ${style.borderClass} ${selectedRingClass}`}
                   >
-                    <div className="flex w-full items-center justify-between">
-                      <span className="text-[10px] font-semibold leading-none tabular-nums">
+                    <div className="flex w-full items-center justify-between px-1">
+                      <span className="text-[11px] font-semibold leading-none tabular-nums">
                         {element.number}
                       </span>
                       <svg
@@ -276,10 +276,10 @@ export function PeriodicTable() {
                         <path d={GEMINI_SPARK_PATH} />
                       </svg>
                     </div>
-                    <span className="w-full text-center text-[19px] font-medium leading-none tracking-tight">
+                    <span className="w-full text-center text-[21px] font-semibold leading-none tracking-tight">
                       {element.symbol}
                     </span>
-                    <span className="w-full truncate text-center text-[9.5px] font-semibold leading-none">
+                    <span className="font-condensed w-full truncate text-center text-[10px] font-medium leading-none">
                       {element.nameEn}
                     </span>
                   </button>
@@ -297,15 +297,15 @@ export function PeriodicTable() {
                   aria-label={`${element.number} ${element.symbol} ${element.nameZh} ${style.labelZh}`}
                   onClick={() => setSelectedCell(cell)}
                   style={{ gridRow: element.gridRow, gridColumn: element.gridCol }}
-                  className={`relative flex h-[62px] min-w-0 cursor-pointer flex-col justify-between rounded-[4px] border-2 border-transparent p-1.5 transition-all hover:brightness-96 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1 focus-visible:ring-offset-white dark:hover:brightness-115 dark:focus-visible:ring-white dark:focus-visible:ring-offset-[#0f1117] ${style.tileBgClass} ${style.inkClass} ${dimmedClass} ${selectedRingClass}`}
+                  className={`relative flex h-[66px] min-w-0 cursor-pointer flex-col justify-between rounded-[4px] border-2 border-transparent px-0.5 py-1.5 transition-all hover:brightness-96 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1 focus-visible:ring-offset-white dark:hover:brightness-115 dark:focus-visible:ring-white dark:focus-visible:ring-offset-[#0f1117] ${style.tileBgClass} ${style.inkClass} ${dimmedClass} ${selectedRingClass}`}
                 >
-                  <span className="text-left text-[10px] font-medium leading-none opacity-85 tabular-nums">
+                  <span className="px-1 text-left text-[10.5px] font-normal leading-none opacity-85 tabular-nums">
                     {element.number}
                   </span>
-                  <span className="w-full text-center text-[19px] font-medium leading-none tracking-tight">
+                  <span className="w-full text-center text-[21px] font-medium leading-none tracking-tight">
                     {element.symbol}
                   </span>
-                  <span className="w-full truncate text-center text-[9.5px] font-medium leading-none opacity-90">
+                  <span className="font-condensed w-full truncate text-center text-[10px] font-normal leading-none opacity-90">
                     {element.nameEn}
                   </span>
                 </button>
@@ -315,7 +315,7 @@ export function PeriodicTable() {
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-700 dark:text-slate-300">
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-slate-700 dark:text-slate-300">
         <span className="inline-flex items-center gap-1.5 font-medium text-slate-900 dark:text-slate-100">
           <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-[4px] border-2 border-[#3252ea] bg-[#e4edfe] text-[#3252ea] dark:border-[#5e8bff] dark:bg-[#18233d] dark:text-[#93b4ff]">
             <svg aria-hidden="true" viewBox="0 0 16 16" className="h-2 w-2 fill-current">
