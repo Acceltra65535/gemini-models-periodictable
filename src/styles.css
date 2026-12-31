@@ -56,6 +56,8 @@
 }
 
 @theme {
+  --breakpoint-3xl: 128rem;
+  --breakpoint-4xl: 180rem;
   --font-sans: 'PeriodicLatin', 'PeriodicCJK', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'PeriodicLatin', 'PeriodicCJK', ui-monospace, monospace;
   --font-condensed: 'PeriodicLatinCondensed', 'PeriodicLatin', ui-sans-serif, sans-serif;
