@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CATEGORY_LABEL_ZH, type ChemicalElement } from '../data/elements';
+import { CATEGORY_ORDER, CATEGORY_STYLE, type ChemicalElement } from '../data/elements';
 import {
   DEFAULT_SELECTED_CELL,
   PERIODIC_CELLS,
@@ -10,9 +10,10 @@ import {
 
 type FilterMode = 'all' | 'released';
 
-const GROUP_NUMBERS: readonly number[] = [
-  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
-];
+const RELEASED_COUNT = PERIODIC_CELLS.filter((cell) => cell.kind === 'released').length;
+
+const GEMINI_SPARK_PATH =
+  'M8 0C8.4 4.4 11.6 7.6 16 8C11.6 8.4 8.4 11.6 8 16C7.6 11.6 4.4 8.4 0 8C4.4 7.6 7.6 4.4 8 0Z';
 
 function formatGroupLabel(element: ChemicalElement): string {
   return element.group === null ? 'f 区' : `第 ${element.group} 族`;
@@ -22,31 +23,29 @@ function renderReadoutDetail(cell: PeriodicCell) {
   switch (cell.kind) {
     case 'released': {
       const { element, model } = cell;
+      const style = CATEGORY_STYLE[element.category];
       return (
         <>
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex min-w-0 items-baseline gap-2.5">
-              <span className="font-mono text-xs text-cyan-400 tabular-nums">
-                #{element.number}
-              </span>
-              <span className="text-2xl font-bold leading-none text-white">
-                {element.symbol}
-              </span>
-              <span className="truncate text-sm font-medium text-slate-100">
-                {element.nameZh} · {model.modelName}
-              </span>
-            </div>
-            <span className="shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-0.5 text-[11px] font-medium text-cyan-300">
-              已发布
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-base font-semibold tracking-tight text-slate-900">
+              {model.modelName}
+            </span>
+            <span className="text-xs text-slate-500">
+              {element.nameZh} · {element.nameEn}
+            </span>
+            <span
+              className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${style.tileBgClass} ${style.inkClass}`}
+            >
+              已发布模型
             </span>
           </div>
-          <p className="line-clamp-2 text-xs leading-relaxed text-slate-300">
+          <p className="line-clamp-2 text-xs leading-relaxed text-slate-600">
             {model.summaryZh}
           </p>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400 tabular-nums">
-            <span className="font-mono text-cyan-200/90">{model.modelId}</span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500 tabular-nums">
+            <span className="font-mono font-medium text-slate-700">{model.modelId}</span>
             <span aria-hidden="true">·</span>
-            <span>{model.releaseDate} 发布</span>
+            <span>{model.releaseDate}</span>
             <span aria-hidden="true">·</span>
             <span>{model.contextWindow}</span>
             <span aria-hidden="true">·</span>
@@ -57,31 +56,27 @@ function renderReadoutDetail(cell: PeriodicCell) {
     }
     case 'unreleased': {
       const { element } = cell;
+      const style = CATEGORY_STYLE[element.category];
       return (
         <>
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex min-w-0 items-baseline gap-2.5">
-              <span className="font-mono text-xs text-slate-500 tabular-nums">
-                #{element.number}
-              </span>
-              <span className="text-2xl font-bold leading-none text-slate-100">
-                {element.symbol}
-              </span>
-              <span className="truncate text-sm font-medium text-slate-300">
-                {element.nameZh} · {element.nameEn}
-              </span>
-            </div>
-            <span className="shrink-0 rounded-full border border-slate-800 bg-slate-900 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">
-              未发布
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-base font-semibold tracking-tight text-slate-900">
+              {element.nameZh} · {element.nameEn}
+            </span>
+            <span
+              className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${style.tileBgClass} ${style.inkClass}`}
+            >
+              {style.labelZh}
+            </span>
+            <span className="rounded-full bg-slate-200/70 px-2 py-0.5 text-[11px] text-slate-500">
+              未发布模型
             </span>
           </div>
           <p className="text-xs text-slate-500">尚未发布对应的 Gemini 元素命名模型。</p>
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400 tabular-nums">
-            <span>{CATEGORY_LABEL_ZH[element.category]}</span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500 tabular-nums">
+            <span>第 {element.period} 周期</span>
             <span aria-hidden="true">·</span>
-            <span>
-              第 {element.period} 周期 · {formatGroupLabel(element)}
-            </span>
+            <span>{formatGroupLabel(element)}</span>
             <span aria-hidden="true">·</span>
             <span className="font-mono">原子量 {element.atomicMass}</span>
           </div>
@@ -95,44 +90,39 @@ function renderReadoutDetail(cell: PeriodicCell) {
   }
 }
 
-const RELEASED_COUNT = PERIODIC_CELLS.filter((cell) => cell.kind === 'released').length;
-
 export function PeriodicTable() {
   const [selectedCell, setSelectedCell] = useState<PeriodicCell>(DEFAULT_SELECTED_CELL);
   const [filterMode, setFilterMode] = useState<FilterMode>('all');
 
-  const selectedNumber = selectedCell.element.number;
-  const fBlockDimClass = filterMode === 'released' ? 'opacity-15' : 'opacity-100';
+  const selectedElement = selectedCell.element;
+  const selectedStyle = CATEGORY_STYLE[selectedElement.category];
+  const selectedNumber = selectedElement.number;
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-baseline gap-3">
-          <h1 className="text-xl font-semibold tracking-tight text-white">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="text-lg font-semibold tracking-tight text-slate-900">
             Gemini Models 元素周期表
           </h1>
-          <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 tabular-nums">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.85)]"
-            />
-            已发布模型 {RELEASED_COUNT} / {PERIODIC_CELLS.length}
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#e4edfe] px-2.5 py-0.5 text-xs font-medium text-[#3252ea] tabular-nums">
+            已发布 {RELEASED_COUNT} / {PERIODIC_CELLS.length}
           </span>
         </div>
 
         <div
           role="group"
           aria-label="元素筛选"
-          className="inline-flex rounded-lg border border-slate-800 bg-slate-900/90 p-0.5 text-xs"
+          className="inline-flex rounded-lg bg-[#f1f3f5] p-0.5 text-xs"
         >
           <button
             type="button"
             aria-pressed={filterMode === 'all'}
             onClick={() => setFilterMode('all')}
-            className={`cursor-pointer rounded-md px-2.5 py-1 transition-colors ${
+            className={`cursor-pointer rounded-md px-2.5 py-1 transition-all ${
               filterMode === 'all'
-                ? 'bg-slate-100 text-slate-950 font-medium'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-white font-medium text-slate-900 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             全部
@@ -141,10 +131,10 @@ export function PeriodicTable() {
             type="button"
             aria-pressed={filterMode === 'released'}
             onClick={() => setFilterMode('released')}
-            className={`cursor-pointer rounded-md px-2.5 py-1 transition-colors ${
+            className={`cursor-pointer rounded-md px-2.5 py-1 transition-all ${
               filterMode === 'released'
-                ? 'bg-cyan-400 text-slate-950 font-medium'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-white font-medium text-[#3252ea] shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             仅已发布
@@ -152,60 +142,44 @@ export function PeriodicTable() {
         </div>
       </div>
 
-      <div className="overflow-x-auto px-1.5 py-1.5 -mx-1.5">
+      <div className="overflow-x-auto px-1 py-1 -mx-1">
         <div className="min-w-[980px]">
-          <div className="mb-1 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-1.5 text-center text-[10px] text-slate-600 tabular-nums">
-            {GROUP_NUMBERS.map((group) => (
-              <div key={group}>{group}</div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-[repeat(18,minmax(0,1fr))] gap-1.5">
+          <div className="grid grid-cols-[repeat(18,minmax(0,1fr))] gap-[3px]">
             <section
               aria-live="polite"
               style={{ gridRow: '1 / span 3', gridColumn: '3 / span 10' }}
-              className="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-slate-800/80 bg-slate-900/45 px-5 py-3.5"
+              className="flex h-full items-center gap-4 overflow-hidden rounded-xl bg-[#f7f8f9] px-5 py-3"
             >
-              {renderReadoutDetail(selectedCell)}
+              <div
+                className={`flex h-16 w-16 shrink-0 flex-col justify-between rounded-lg p-2 ${selectedStyle.tileBgClass} ${selectedStyle.inkClass} ${
+                  selectedCell.kind === 'released'
+                    ? `border-2 ${selectedStyle.borderClass}`
+                    : ''
+                }`}
+              >
+                <span className="text-[10px] font-semibold leading-none tabular-nums">
+                  {selectedElement.number}
+                </span>
+                <span className="text-center text-xl font-semibold leading-none">
+                  {selectedElement.symbol}
+                </span>
+                <span className="text-center text-[10px] font-medium leading-none">
+                  {selectedElement.nameZh}
+                </span>
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
+                {renderReadoutDetail(selectedCell)}
+              </div>
             </section>
 
-            <div aria-hidden="true" className="h-2.5" style={{ gridRow: 8, gridColumn: '1 / -1' }} />
-
-            <div
-              className={`flex h-16 flex-col items-center justify-center rounded-lg border border-dashed border-slate-800/80 bg-slate-900/20 px-1 text-center text-slate-500 transition-opacity ${fBlockDimClass}`}
-              style={{ gridRow: 6, gridColumn: 3 }}
-            >
-              <span className="text-[10px] tabular-nums">57-71</span>
-              <span className="text-[10px]">镧系</span>
-            </div>
-
-            <div
-              className={`flex h-16 flex-col items-center justify-center rounded-lg border border-dashed border-slate-800/80 bg-slate-900/20 px-1 text-center text-slate-500 transition-opacity ${fBlockDimClass}`}
-              style={{ gridRow: 7, gridColumn: 3 }}
-            >
-              <span className="text-[10px] tabular-nums">89-103</span>
-              <span className="text-[10px]">锕系</span>
-            </div>
-
-            <div
-              className={`flex items-center justify-end pr-2 text-[11px] text-slate-500 tabular-nums transition-opacity ${fBlockDimClass}`}
-              style={{ gridRow: 9, gridColumn: '1 / span 3' }}
-            >
-              57-71 镧系
-            </div>
-
-            <div
-              className={`flex items-center justify-end pr-2 text-[11px] text-slate-500 tabular-nums transition-opacity ${fBlockDimClass}`}
-              style={{ gridRow: 10, gridColumn: '1 / span 3' }}
-            >
-              89-103 锕系
-            </div>
+            <div aria-hidden="true" className="h-5" style={{ gridRow: 8, gridColumn: '1 / -1' }} />
 
             {PERIODIC_CELLS.map((cell) => {
               const { element } = cell;
+              const style = CATEGORY_STYLE[element.category];
               const isSelected = selectedNumber === element.number;
               const selectedRingClass = isSelected
-                ? 'z-10 ring-2 ring-white ring-offset-1 ring-offset-slate-950'
+                ? 'z-20 ring-2 ring-slate-900 ring-offset-1 ring-offset-white'
                 : '';
 
               if (cell.kind === 'released') {
@@ -217,59 +191,80 @@ export function PeriodicTable() {
                     aria-label={`${element.number} ${element.symbol} ${element.nameZh} ${cell.model.modelName}`}
                     onClick={() => setSelectedCell(cell)}
                     style={{ gridRow: element.gridRow, gridColumn: element.gridCol }}
-                    className={`relative flex h-16 min-w-0 cursor-pointer flex-col justify-between rounded-lg border border-cyan-400/75 bg-gradient-to-b from-cyan-500/20 to-cyan-950/35 p-1.5 text-left text-white shadow-[0_0_16px_-4px_rgba(34,211,238,0.45)] transition-all hover:border-cyan-300 hover:from-cyan-400/28 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 focus-visible:ring-offset-1 focus-visible:ring-offset-slate-950 ${selectedRingClass}`}
+                    className={`relative flex h-[62px] min-w-0 cursor-pointer flex-col justify-between rounded-[7px] border-2 p-1.5 transition-all hover:brightness-97 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1 focus-visible:ring-offset-white ${style.tileBgClass} ${style.inkClass} ${style.borderClass} ${selectedRingClass}`}
                   >
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="text-[10px] font-medium leading-none text-cyan-200/80 tabular-nums">
+                    <div className="flex w-full items-center justify-between">
+                      <span className="text-[10px] font-semibold leading-none tabular-nums">
                         {element.number}
                       </span>
-                      <span
+                      <svg
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300 shadow-[0_0_6px_rgba(103,232,249,0.9)]"
-                      />
+                        viewBox="0 0 16 16"
+                        className="h-2.5 w-2.5 shrink-0 fill-current"
+                      >
+                        <path d={GEMINI_SPARK_PATH} />
+                      </svg>
                     </div>
-                    <div className="flex items-baseline justify-between gap-1">
-                      <span className="text-[15px] font-bold leading-none text-white">
-                        {element.symbol}
-                      </span>
-                      <span className="text-[10px] leading-none text-cyan-100/75">
-                        {element.nameZh}
-                      </span>
-                    </div>
-                    <span className="truncate text-[9px] font-medium leading-none text-cyan-200/95">
-                      {cell.model.shortLabel}
+                    <span className="w-full text-center text-[19px] font-medium leading-none tracking-tight">
+                      {element.symbol}
+                    </span>
+                    <span className="w-full truncate text-center text-[9.5px] font-semibold leading-none">
+                      {element.nameEn}
                     </span>
                   </button>
                 );
               }
 
               const dimmedClass =
-                filterMode === 'released' ? 'opacity-15 hover:opacity-45' : 'opacity-100';
+                filterMode === 'released' ? 'opacity-20 hover:opacity-55' : 'opacity-100';
 
               return (
                 <button
                   key={element.number}
                   type="button"
                   aria-pressed={isSelected}
-                  aria-label={`${element.number} ${element.symbol} ${element.nameZh} ${CATEGORY_LABEL_ZH[element.category]}`}
+                  aria-label={`${element.number} ${element.symbol} ${element.nameZh} ${style.labelZh}`}
                   onClick={() => setSelectedCell(cell)}
                   style={{ gridRow: element.gridRow, gridColumn: element.gridCol }}
-                  className={`relative flex h-16 min-w-0 cursor-pointer flex-col justify-between rounded-lg border border-slate-800/70 bg-slate-900/35 p-1.5 text-left transition-all hover:border-slate-700 hover:bg-slate-800/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 focus-visible:ring-offset-1 focus-visible:ring-offset-slate-950 ${dimmedClass} ${selectedRingClass}`}
+                  className={`relative flex h-[62px] min-w-0 cursor-pointer flex-col justify-between rounded-[4px] border-2 border-transparent p-1.5 transition-all hover:brightness-96 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1 focus-visible:ring-offset-white ${style.tileBgClass} ${style.inkClass} ${dimmedClass} ${selectedRingClass}`}
                 >
-                  <span className="text-[10px] leading-none text-slate-600 tabular-nums">
+                  <span className="text-left text-[10px] font-medium leading-none opacity-85 tabular-nums">
                     {element.number}
                   </span>
-                  <span className="text-sm font-semibold leading-none text-slate-300">
+                  <span className="w-full text-center text-[19px] font-medium leading-none tracking-tight">
                     {element.symbol}
                   </span>
-                  <span className="truncate text-[10px] leading-none text-slate-500">
-                    {element.nameZh}
+                  <span className="w-full truncate text-center text-[9.5px] font-medium leading-none opacity-90">
+                    {element.nameEn}
                   </span>
                 </button>
               );
             })}
           </div>
         </div>
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-700">
+        <span className="inline-flex items-center gap-1.5 font-medium text-slate-900">
+          <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-[4px] border-2 border-[#3252ea] bg-[#e4edfe] text-[#3252ea]">
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-2 w-2 fill-current">
+              <path d={GEMINI_SPARK_PATH} />
+            </svg>
+          </span>
+          已发布 Gemini 模型
+        </span>
+        {CATEGORY_ORDER.map((category) => {
+          const meta = CATEGORY_STYLE[category];
+          return (
+            <span key={category} className="inline-flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className={`h-3 w-3 rounded-full border-2 ${meta.borderClass}`}
+              />
+              {meta.labelZh}
+            </span>
+          );
+        })}
       </div>
     </div>
   );
